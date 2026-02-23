@@ -4785,10 +4785,10 @@ end;
 class function TPJComputerInfo.ComputerName: string;
 var
   PComputerName:  // buffer for name returned from API
-    array[0..MAX_COMPUTERNAME_LENGTH] of Char;
+  array[0..MAX_COMPUTERNAME_LENGTH] of Char;
   Size: DWORD;    // size of name buffer
 begin
-  Size := MAX_COMPUTERNAME_LENGTH;
+  Size := MAX_COMPUTERNAME_LENGTH + 1;
   if GetComputerName(PComputerName, Size) then
     Result := PComputerName
   else
